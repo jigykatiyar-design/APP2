@@ -1,5 +1,5 @@
 // Service worker: saves the app files on the phone so the diary also opens offline
-const CACHE = 'diary-v1';
+const CACHE = 'diary-v2';
 const FILES = ['./', './index.html', './style.css', './script.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 // When installed, store all the files
