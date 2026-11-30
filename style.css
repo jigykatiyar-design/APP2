@@ -1,0 +1,71 @@
+/* Reset: remove default spacing and set one font everywhere */
+* { box-sizing: border-box; margin: 0; font-family: "Palatino Linotype", Palatino, Georgia, serif; }
+
+/* Page background: a fixed pastel gradient (pink, blue, green, cream), no solid colour */
+body {
+  min-height: 100vh;
+  color: #5a4a6b; /* soft purple-grey text, easy on the eyes */
+  background: linear-gradient(135deg, #fde4f1, #e3ebfd 40%, #e2f8ea 70%, #fff2d9);
+  background-attachment: fixed;
+}
+
+/* Every screen is hidden unless it has the class "on" */
+.screen { display: none; min-height: 100vh; padding: 20px 18px 110px; }
+.screen.on { display: block; }
+
+h1 { font-size: 28px; font-weight: 600; margin: 10px 0 18px; }
+p.note { font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+
+/* Text boxes: rounded, pastel gradient, soft shadow, no border */
+input, textarea {
+  width: 100%; border: 0; border-radius: 16px; padding: 14px 16px; font-size: 17px;
+  color: #5a4a6b; outline: none;
+  background: linear-gradient(135deg, #fff7fb, #eef3ff);
+  box-shadow: 0 2px 12px rgba(190, 170, 220, .25);
+}
+input:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(200, 180, 240, .55); } /* glow when typing */
+input { margin-bottom: 12px; }
+
+/* Buttons: pastel gradient, rounded */
+button {
+  border: 0; cursor: pointer; color: #5a4a6b; font-size: 17px; border-radius: 16px; padding: 13px 22px;
+  background: linear-gradient(135deg, #ffd6ea, #d9e4ff);
+  box-shadow: 0 3px 12px rgba(190, 170, 220, .35);
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #a58bd1; } /* keyboard focus ring */
+
+/* Password screen: centred column */
+#lock { max-width: 420px; margin: 0 auto; padding-top: 15vh; }
+#err { min-height: 22px; font-size: 14px; margin-top: 10px; color: #b0587a; }
+
+/* Home grid: 2 equal columns, so 2 boxes per row */
+#grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card {
+  aspect-ratio: 1; /* makes each box a perfect square */
+  border-radius: 22px; padding: 14px; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(190, 170, 220, .3);
+}
+/* Boxes cycle through 4 pastel gradients: pink, blue, green, peach */
+.card:nth-child(4n+1) { background: linear-gradient(145deg, #ffd9ec, #ffeef6); }
+.card:nth-child(4n+2) { background: linear-gradient(145deg, #d6e5ff, #ecf2ff); }
+.card:nth-child(4n+3) { background: linear-gradient(145deg, #d5f5e0, #eefbf2); }
+.card:nth-child(4n+4) { background: linear-gradient(145deg, #ffeccc, #fff7e8); }
+.card b { font-size: 16px; }                              /* date */
+.card small { font-size: 12px; opacity: .8; margin-bottom: 8px; } /* time */
+.card span { font-size: 14px; line-height: 1.4; overflow: hidden; } /* title or first words */
+#empty { text-align: center; margin-top: 20vh; line-height: 1.6; }
+
+/* The + button: fixed to the bottom-right corner, round */
+#fab {
+  position: fixed; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  width: 62px; height: 62px; border-radius: 50%; font-size: 36px; line-height: 1; padding: 0;
+  background: linear-gradient(135deg, #ffc9e3, #cfdcff 60%, #cdf3dc);
+  box-shadow: 0 6px 20px rgba(170, 150, 215, .5);
+}
+
+/* Editor screen */
+#top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+#stamp { font-size: 13px; line-height: 1.5; text-align: right; }
+#title { font-size: 22px; font-weight: 600; }
+#text { min-height: 60vh; resize: none; line-height: 1.6; }
+#saved { font-size: 13px; margin-top: 8px; min-height: 18px; }

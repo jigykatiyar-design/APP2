@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Tells the browser this is a modern HTML5 page -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"> <!-- Lets the page show all letters and symbols correctly -->
+  <!-- Makes the page fit a phone screen; viewport-fit=cover lets it use the full screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Diary</title> <!-- Name shown on the browser tab -->
+  <link rel="stylesheet" href="style.css"> <!-- Loads the colours and layout from style.css -->
+</head>
+<body>
+
+  <!-- SCREEN 1: password screen. class "on" means it is the visible one at the start -->
+  <div id="lock" class="screen on">
+    <h1 id="lockTitle">My Diary</h1>
+    <p class="note" id="lockNote"></p> <!-- text filled in by script.js -->
+    <input id="pw" type="password" placeholder="Password" autocomplete="off"> <!-- type=password hides the letters -->
+    <input id="pw2" type="password" placeholder="Type it again" autocomplete="off" style="display:none"> <!-- only shown when setting the password -->
+    <button id="go">Unlock</button>
+    <div id="err"></div> <!-- error messages appear here -->
+  </div>
+
+  <!-- SCREEN 2: home screen with all diary entries -->
+  <div id="home" class="screen">
+    <h1>My Diary</h1>
+    <div id="grid"></div> <!-- entry boxes are added here by script.js -->
+    <div id="empty" style="display:none">No entries yet.<br>Tap + to write your first one.</div>
+    <button id="fab" aria-label="Add diary entry">+</button> <!-- the round + button, bottom right -->
+  </div>
+
+  <!-- SCREEN 3: writing / editing screen -->
+  <div id="editor" class="screen">
+    <div id="top">
+      <button id="back">Back</button>
+      <div id="stamp"></div> <!-- shows the date and time the entry was started and last edited -->
+    </div>
+    <input id="title" placeholder="Title (optional)">
+    <textarea id="text" placeholder="Write about your day..."></textarea>
+    <div id="saved"></div> <!-- shows "Saved 10:45" -->
+  </div>
+
+  <script src="script.js"></script> <!-- Loads the logic; placed last so the page elements already exist -->
+</body>
+</html>
