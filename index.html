@@ -6,6 +6,9 @@
   <!-- Makes the page fit a phone screen; viewport-fit=cover lets it use the full screen -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>My Diary</title> <!-- Name shown on the browser tab -->
+  <link rel="manifest" href="manifest.json"> <!-- Tells Chrome this is an installable app -->
+  <meta name="theme-color" content="#fde4f1"> <!-- Colours the phone's top bar -->
+  <link rel="apple-touch-icon" href="icon-192.png"> <!-- Icon on iPhones -->
   <link rel="stylesheet" href="style.css"> <!-- Loads the colours and layout from style.css -->
 </head>
 <body>
@@ -40,5 +43,9 @@
   </div>
 
   <script src="script.js"></script> <!-- Loads the logic; placed last so the page elements already exist -->
+  <script>
+    // Registers the service worker so the app can be installed and work offline
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  </script>
 </body>
 </html>
